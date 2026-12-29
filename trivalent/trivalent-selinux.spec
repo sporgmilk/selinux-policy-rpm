@@ -65,27 +65,3 @@ fi
 %{_datadir}/selinux/packages/%{selinuxtype}/%{modulename}.pp.*
 %{_datadir}/selinux/devel/include/distributed/%{modulename}.if
 %ghost %verify(not md5 size mode mtime) %{_selinux_store_path}/%{selinuxtype}/active/modules/200/%{modulename}
-
-%changelog
-* Wed Dec 23 2026 secureblue <noreply@secureblue.dev> - 1:1.0.6-1
-- Remove some old and unnecessary rules
-
-* Tue Dec 1 2026 secureblue <noreply@secureblue.dev> - 1:1.0.5-1
-- add trivalent_rw_serial_dev tunable
-
-* Sat Oct 4 2026 secureblue <noreply@secureblue.dev> - 1:1.0.4-1
-- fix flatpak opening from Trivalent by allowing flatpak_home_t directory listing
-
-* Sat Oct 4 2026 secureblue <noreply@secureblue.dev> - 1:1.0.3-1
-- allow glycin calls for GTK icons
-
-* Sat Sep 19 2026 secureblue <noreply@secureblue.dev> - 1:1.0.2-1
-- Add support for confined bubblewrap
-- Remove unnecessary SCTP socket access
-
-* Tue Sep 15 2026 secureblue <noreply@secureblue.dev> - 1:1.0.1-1
-- Remove access to unnecessary/obscure socket classes
-
-* Mon Aug 31 2026 secureblue <noreply@secureblue.dev> - 1:1.0.0-1
-- Split off trivalent-selinux into separate RPM spec
-- Set epoch to 1 and reset version scheme
