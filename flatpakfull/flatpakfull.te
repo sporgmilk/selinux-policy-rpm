@@ -42,31 +42,26 @@ gen_require(`
 allow flatpak_t { bin_t user_home_t usr_t }:file { entrypoint lock mmap_exec_file_perms };
 
 # run bubblewrap as flatpak_bubblewrap_t
-optional_policy(`
-	bubblewrap_role(flatpak, flatpak_t, staff_r)
-	bubblewrap_nnp_domtrans(flatpak, flatpak_t)
-')
+bubblewrap_role(flatpak, flatpak_t, staff_r)
+bubblewrap_nnp_domtrans(flatpak, flatpak_t)
 
 flatpak_run(staff_t, staff_r)
 
-optional_policy(`
-	gen_require(`
-		type staff_t;
-		type flatpak_bubblewrap_t;
-		class fifo_file write;
-		class unix_stream_socket { accept getopt ioctl write read };
-	')
-	allow flatpak_bubblewrap_t staff_t:unix_stream_socket ioctl;
-	allowxperm flatpak_bubblewrap_t staff_t:unix_stream_socket ioctl 0x542a ;
-	allow flatpak_bubblewrap_t staff_t:unix_stream_socket { read write };
-	allow staff_t flatpak_t:fifo_file write;
-	allow staff_t flatpak_t:unix_stream_socket { accept getopt read write };
+gen_require(`
+	type staff_t;
+	type flatpak_bubblewrap_t;
+	class fifo_file write;
+	class unix_stream_socket { accept getopt ioctl write read };
 ')
+allow flatpak_bubblewrap_t staff_t:unix_stream_socket ioctl;
+allowxperm flatpak_bubblewrap_t staff_t:unix_stream_socket ioctl 0x542a ;
+allow flatpak_bubblewrap_t staff_t:unix_stream_socket { read write };
+allow staff_t flatpak_t:fifo_file write;
+allow staff_t flatpak_t:unix_stream_socket { accept getopt read write };
 
 optional_policy(`
 	gen_require(`
 		type staff_trivalent_t;
-		type flatpak_bubblewrap_t;
 		role staff_r;
 		bool trivalent_exec_flatpaks;
 	')

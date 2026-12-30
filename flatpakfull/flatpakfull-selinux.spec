@@ -12,6 +12,7 @@ Source1:        flatpakfull.if
 Source2:        flatpakfull.te
 
 BuildRequires:  flatpak-selinux
+BuildRequires:  bubblewrap-selinux
 BuildRequires:  make
 BuildRequires:  selinux-policy-devel
 
