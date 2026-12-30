@@ -42,13 +42,16 @@ gen_require(`
 allow flatpak_t { bin_t user_home_t usr_t }:file { entrypoint lock mmap_exec_file_perms };
 
 # run bubblewrap as flatpak_bubblewrap_t
-bubblewrap_role(flatpak, flatpak_t, staff_r)
-bubblewrap_nnp_domtrans(flatpak, flatpak_t)
+optional_policy(`
+	bubblewrap_role(flatpak, flatpak_t, staff_r)
+	bubblewrap_nnp_domtrans(flatpak, flatpak_t)
+')
 
 flatpak_run(staff_t, staff_r)
 
 gen_require(`
 	type staff_t;
+	type flatpak_bubblewrap_t;
 	class fifo_file write;
 	class unix_stream_socket { accept getopt ioctl write read };
 ')
